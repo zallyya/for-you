@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ada Kejutan Spesial Buat Kamu! ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .step {
+            display: none;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: fadeIn 0.5s forwards ease-in-out;
+            z-index: 10;
+            position: relative;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h1, h2 {
+            color: #ff5c8a;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background-color: #ff758f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            background-color: #ff4d6d;
+            transform: translateY(-2px);
+        }
+
+        #btn-lari {
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+
+        .envelope {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        .envelope:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .input-text {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #ffb1bd;
+            border-radius: 10px;
+            outline: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        #countdown {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin: 20px 0;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            opacity: 0.7;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -100px; transform: translateX(0); }
+            50% { transform: translateX(30px); }
+            100% { bottom: 110vh; transform: translateX(-30px); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="laguUltah" src="lagu/Video Project.mp3" loop></audio>
+
+    <div id="step1" class="step active">
+        <h2>Hai! Ada paket misterius ✉️</h2>
+        <p>Coba klik amplop di bawah ini buat cari tahu isinya...</p>
+        <div class="envelope" onclick="bukaAmplop()">💌</div>
+    </div>
+
+    <div id="step2" class="step">
+        <h2>Eitss, tebak dulu! 🛑</h2>
+        <p>Sebutin dong, siapa orang yang paling manis sedunia?</p>
+        <input type="text" id="jawaban" class="input-text" placeholder="Ketik namanya di sini...">
+        <br>
+        <button class="btn" onclick="cekJawaban()">Kirim Jawaban</button>
+    </div>
+
+    <div id="step3" class="step" style="height: 200px;">
+        <h2>Satu pertanyaan lagi! 😜</h2>
+        <p>Kamu sayang gak sama yang bikin website ini?</p>
+        <button class="btn" onclick="nextStep(4)">Sayang Banget! ❤️</button>
+        <button class="btn" id="btn-lari" onmouseover="lari()" onclick="lari()">Nggak 😜</button>
+    </div>
+
+    <div id="step4" class="step">
+        <h2>Yeay! Sekarang bersiap yaa... 👀</h2>
+        <p>Kejutan kamu bakal kebuka dalam waktu:</p>
+        <div id="countdown">3</div>
+    </div>
+
+    <div id="step5" class="step">
+        <h1>Selamat Ulang Tahun! 🎉</h1>
+        <p>Hari ini adalah hari yang spesial karena kamu lahir ke dunia. Terima kasih sudah menjadi alasan di balik banyak senyuman. Semoga tahun ini membawa banyak kebahagiaan, kesehatan, dan semua impianmu terwujud! ❤️</p>
+        <p style="font-size: 0.9rem; color: #aaa;">- Dari orang yang selalu mengagumimu -</p>
+    </div>
+
+    <script>
+        // Fungsi khusus saat klik amplop sekaligus muter lagu
+        function bukaAmplop() {
+            let musik = document.getElementById('laguUltah');
+            musik.play().catch(error => {
+                console.log("Musik gagal otomatis berputar karena aturan browser:", error);
+            });
+            nextStep(2);
+        }
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('step' + stepNumber).classList.add('active');
+
+            if(stepNumber === 4) {
+                mulaiCountdown();
+            }
+
+            if(stepNumber === 5) {
+                setInterval(buatBalon, 300);
+            }
+        }
+
+        function cekJawaban() {
+            let isiJawaban = document.getElementById('jawaban').value.trim();
+            if (isiJawaban !== "") {
+                nextStep(3);
+            } else {
+                alert("Jawab dulu dong, jangan dikosongin! 😜");
+            }
+        }
+
+        function lari() {
+            let btn = document.getElementById('btn-lari');
+            let x = Math.random() * 120 - 60;
+            let y = Math.random() * 60 + 80;
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        function mulaiCountdown() {
+            let waktu = 3;
+            let elemenCountdown = document.getElementById('countdown');
+            let interval = setInterval(() => {
+                waktu--;
+                if(waktu > 0) {
+                    elemenCountdown.innerText = waktu;
+                } else {
+                    clearInterval(interval);
+                    nextStep(5);
+                }
+            }, 1000);
+        }
+
+        function buatBalon() {
+            let balloon = document.createElement("div");
+            balloon.className = "balloon";
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.animationDelay = Math.random() * 1 + "s";
+            
+            const colors = ['#ff85a1', '#fbb1bd', '#f9bec7', '#ff758f', '#ff4d6d'];
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>
